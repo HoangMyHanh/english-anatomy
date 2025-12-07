@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Skin Anatomy – Học từ vựng</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #e5f0ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .container {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 980px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #4b5563;
+      margin-bottom: 16px;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skin-wrapper {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .skin-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Hotspot chung */
+    .hotspot {
+      position: absolute;
+      border: none;
+      background: rgba(37, 99, 235, 0.14);
+      cursor: pointer;
+      border-radius: 999px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .hotspot:hover {
+      background: rgba(37, 99, 235, 0.22);
+      transform: scale(1.03);
+    }
+
+    .hotspot:active {
+      transform: scale(0.97);
+    }
+
+    /* ===== Vị trí các bộ phận (ước lượng theo % khung ảnh) ===== */
+
+    /* Hàng trên */
+    .free-nerve-endings   { top: 20%; left: 15%;  width: 14%; height: 10%; }
+    .meissner-corpuscle   { top: 14%; left: 31%; width: 12%; height: 11%; }
+    .blood-vessels        { top: 12%; left: 46%; width: 13%; height: 18%; }
+    .hair-shaft           { top: 14%; left: 62%; width: 12%; height: 15%; }
+    .merkel-disks         { top: 20%; left: 75%; width: 14%; height: 10%; }
+
+    /* Bên trái giữa */
+    .muscle-raising-hair      { top: 32%; left: 6%;  width: 10%; height: 8%; }
+    .hair-pouch               { top: 42%; left: 6%;  width: 10%; height: 15%; }
+    .sebaceous-gland          { top: 58%; left: 6%;  width: 13%; height: 10%; }
+    .hair-root-nerve-receptors{ top: 72%; left: 10%;  width: 13%; height: 10%; }
+
+    /* Bên phải giữa */
+    .vein                { top: 35%; left: 82%; width: 16%; height: 10%; }
+    .nerve               { top: 46%; left: 85%; width: 12%; height: 8%; }
+    .eccrine-sweat-gland { top: 54%; left: 84%; width: 13%; height: 15%; }
+    .artery              { top: 68%; left: 82%; width: 14%; height: 8%; }
+
+    /* Hàng dưới */
+    .adipose-tissue      { top: 78%; left: 23%; width: 12%; height: 10%; }
+    .hair-follicle       { top: 80%; left: 36%; width: 10%; height: 10%; }
+    .hair-root           { top: 76%; left: 50%; width: 6%; height: 15%; }
+    .pacinian-corpuscle  { top: 78%; left: 62%; width: 10%; height: 10%; }
+    .ruffini-endings     { top: 76%; left: 74%; width: 8%; height: 15%; }
+
+    /* Panel bên phải */
+    .panel {
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .current-word,
+    .current-word-vn,
+    .current-desc {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: white;
+      border: 1px solid #e5e7eb;
+    }
+
+    .current-word {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .current-word-vn {
+      font-size: 16px;
+    }
+
+    .current-desc {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .current-word span.label,
+    .current-word-vn span.label,
+    .current-desc span.label {
+      min-width: 80px;
+      font-size: 13px;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .current-word span.word {
+      font-size: 18px;
+      color: #1d4ed8;
+    }
+
+    .current-word-vn span.word {
+      font-size: 16px;
+      color: #16a34a;
+    }
+
+    .current-desc span.word {
+      font-size: 14px;
+      color: #111827;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: none;
+      padding: 8px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+      transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #2563eb;
+      box-shadow: none;
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-ghost:hover {
+      background: #eff6ff;
+    }
+
+    .quiz {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #d1d5db;
+      font-size: 14px;
+    }
+
+    .quiz-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quiz-question {
+      margin-bottom: 6px;
+    }
+
+    .quiz-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .quiz-score {
+      font-weight: 600;
+      color: #1d4ed8;
+    }
+
+    .quiz-count {
+      font-weight: 500;
+      color: #4b5563;
+    }
+
+    .quiz-feedback {
+      font-weight: 500;
+    }
+
+    .quiz-feedback.correct {
+      color: #16a34a;
+    }
+
+    .quiz-feedback.wrong {
+      color: #b91c1c;
+    }
+
+    .quiz-controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .quiz-mode, .quiz-total {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #374151;
+    }
+
+    .quiz-mode label,
+    .quiz-total label {
+      font-weight: 500;
+    }
+
+    .quiz-buttons {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .quiz-total select {
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: white;
+      font-size: 13px;
+    }
+
+    .info {
+      font-size: 14px;
+      color: #4b5563;
+    }
+
+    .info ul {
+      margin-left: 18px;
+      margin-top: 4px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .warning {
+      display: none;
+      font-size: 13px;
+      color: #b91c1c;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Skin Anatomy – English &amp; Vietnamese</h1>
+    <p class="subtitle">
+      Nhấp vào tên bộ phận trên hình để nghe phát âm tiếng Anh, xem bản dịch tiếng Việt và mô tả giải phẫu.
+    </p>
+
+    <div class="content">
+      <!-- Khu vực hình da -->
+      <div class="skin-wrapper">
+        <!-- Đặt file ảnh của bạn cùng thư mục và đổi tên src cho đúng -->
+        <img src="Images/1-skin-anatomy.jpg" alt="Skin anatomy" />
+
+        <!-- Các vùng click – data-word: tiếng Anh, data-vn: tiếng Việt, data-desc: mô tả giải phẫu -->
+        <button class="hotspot free-nerve-endings"
+                data-id="free-nerve-endings"
+                data-word="free nerve endings"
+                data-vn="đầu mút thần kinh tự do"
+                data-desc="Các đầu mút thần kinh trần nằm ở lớp bì nông, giúp cảm nhận đau, nóng, lạnh và sờ nhẹ."
+                title="Free nerve endings"></button>
+
+        <button class="hotspot meissner-corpuscle"
+                data-id="meissner-corpuscle"
+                data-word="Meissner corpuscle"
+                data-vn="tiểu thể Meissner"
+                data-desc="Thụ thể xúc giác nằm ở nhú bì, rất nhạy với chạm nhẹ và rung tần số thấp, đặc biệt ở đầu ngón tay và môi."
+                title="Meissner corpuscle"></button>
+
+        <button class="hotspot blood-vessels"
+                data-id="blood-vessels"
+                data-word="blood vessels"
+                data-vn="mạch máu"
+                data-desc="Gồm các mao mạch, tĩnh mạch và động mạch nhỏ trong da, mang oxy và chất dinh dưỡng, đồng thời tham gia điều hòa thân nhiệt."
+                title="Blood vessels"></button>
+
+        <button class="hotspot hair-shaft"
+                data-id="hair-shaft"
+                data-word="hair shaft"
+                data-vn="thân lông / thân tóc"
+                data-desc="Phần lông hoặc tóc nhô ra khỏi bề mặt da, được tạo bởi các tế bào sừng hóa đã chết."
+                title="Hair shaft"></button>
+
+        <button class="hotspot merkel-disks"
+                data-id="merkel-disks"
+                data-word="Merkel disks"
+                data-vn="đĩa Merkel"
+                data-desc="Các thụ thể xúc giác ở lớp biểu bì sâu, chuyên nhận cảm áp lực tĩnh và chi tiết tinh vi như hoa văn, chữ viết."
+                title="Merkel disks"></button>
+
+        <button class="hotspot muscle-raising-hair"
+                data-id="muscle-raising-hair"
+                data-word="muscle raising hair"
+                data-vn="cơ nâng lông"
+                data-desc="Bó cơ trơn bám từ chân lông tới lớp bì; khi co lại sẽ làm lông dựng đứng (nổi da gà) để giữ ấm hoặc khi xúc động."
+                title="Muscle raising hair"></button>
+
+        <button class="hotspot hair-pouch"
+                data-id="hair-pouch"
+                data-word="hair pouch"
+                data-vn="túi lông"
+                data-desc="Vùng bao quanh phần gốc của sợi lông, tạo thành một túi chứa chân lông và các cấu trúc phụ trợ đi kèm."
+                title="Hair pouch"></button>
+
+        <button class="hotspot sebaceous-gland"
+                data-id="sebaceous-gland"
+                data-word="sebaceous gland"
+                data-vn="tuyến bã nhờn"
+                data-desc="Tuyến bã tiết chất nhờn (sebum) vào nang lông, giúp làm mềm da và tóc, chống khô nứt và hạn chế vi khuẩn."
+                title="Sebaceous gland"></button>
+
+        <button class="hotspot hair-root-nerve-receptors"
+                data-id="hair-root-nerve-receptors"
+                data-word="hair root nerve receptors"
+                data-vn="thụ thể thần kinh ở chân lông"
+                data-desc="Đám rối thần kinh bao quanh chân lông, rất nhạy với các chuyển động nhỏ của sợi lông, giúp nhận biết chạm nhẹ."
+                title="Hair root nerve receptors"></button>
+
+        <button class="hotspot vein"
+                data-id="vein"
+                data-word="vein"
+                data-vn="tĩnh mạch"
+                data-desc="Mạch máu đưa máu đã trao đổi oxy từ da trở về hệ tuần hoàn trung tâm."
+                title="Vein"></button>
+
+        <button class="hotspot nerve"
+                data-id="nerve"
+                data-word="nerve"
+                data-vn="dây thần kinh"
+                data-desc="Các bó sợi thần kinh cảm giác và vận động đi trong da, dẫn truyền thông tin về nhiệt, đau, sờ và áp lực."
+                title="Nerve"></button>
+
+        <button class="hotspot eccrine-sweat-gland"
+                data-id="eccrine-sweat-gland"
+                data-word="eccrine sweat gland"
+                data-vn="tuyến mồ hôi ekkrine"
+                data-desc="Tuyến mồ hôi tiết dịch lỏng, không nhờn lên bề mặt da, giúp điều hòa thân nhiệt và đào thải một số chất."
+                title="Eccrine sweat gland"></button>
+
+        <button class="hotspot artery"
+                data-id="artery"
+                data-word="artery"
+                data-vn="động mạch"
+                data-desc="Động mạch mang máu giàu oxy từ tim đến nuôi các lớp da và cấu trúc phụ của da."
+                title="Artery"></button>
+
+        <button class="hotspot adipose-tissue"
+                data-id="adipose-tissue"
+                data-word="adipose tissue"
+                data-vn="mô mỡ"
+                data-desc="Lớp mô mỡ nằm ở hạ bì, có tác dụng dự trữ năng lượng, đệm bảo vệ và cách nhiệt cho cơ thể."
+                title="Adipose tissue"></button>
+
+        <button class="hotspot hair-follicle"
+                data-id="hair-follicle"
+                data-word="hair follicle"
+                data-vn="nang lông"
+                data-desc="Cấu trúc hình ống bao quanh chân lông, kéo dài từ biểu bì xuống lớp bì, là nơi nuôi dưỡng và nâng đỡ sợi lông."
+                title="Hair follicle"></button>
+
+        <button class="hotspot hair-root"
+                data-id="hair-root"
+                data-word="hair root"
+                data-vn="chân lông"
+                data-desc="Phần lông nằm dưới bề mặt da, chứa hành lông với các tế bào sống liên tục phân chia để tạo sợi lông mới."
+                title="Hair root"></button>
+
+        <button class="hotspot pacinian-corpuscle"
+                data-id="pacinian-corpuscle"
+                data-word="Pacinian corpuscle"
+                data-vn="tiểu thể Pacini"
+                data-desc="Thụ thể nằm sâu ở lớp bì và hạ bì, chuyên nhận cảm rung và áp lực mạnh, thay đổi nhanh."
+                title="Pacinian corpuscle"></button>
+
+        <button class="hotspot ruffini-endings"
+                data-id="ruffini-endings"
+                data-word="Ruffini endings"
+                data-vn="đầu tận Ruffini"
+                data-desc="Các thụ thể nằm sâu trong da, nhạy với kéo giãn da kéo dài và góp phần vào cảm giác ấm nóng."
+                title="Ruffini endings"></button>
+      </div>
+
+      <!-- Panel bên phải -->
+      <div class="panel">
+        <div class="current-word">
+          <span class="label">Tiếng Anh:</span>
+          <span class="word" id="currentWord">—</span>
+        </div>
+
+        <div class="current-word-vn">
+          <span class="label">Tiếng Việt:</span>
+          <span class="word" id="currentWordVn">—</span>
+        </div>
+
+        <div class="current-desc">
+          <span class="label">Mô tả:</span>
+          <span class="word" id="currentDesc">—</span>
+        </div>
+
+        <button class="btn" id="replayBtn" disabled>
+          🔊 Nghe lại tiếng Anh
+        </button>
+
+        <div class="warning" id="warning">
+          Trình duyệt của bạn không hỗ trợ tính năng đọc tiếng nói (Speech Synthesis).
+          Bạn hãy dùng Chrome, Edge hoặc Safari bản mới.
+        </div>
+
+        <div class="info">
+          <strong>Hướng dẫn:</strong>
+          <ul>
+            <li>Nhấp vào vùng mờ quanh tên bộ phận để xem thông tin và nghe phát âm tiếng Anh.</li>
+            <li>Dùng nút <b>“Nghe lại tiếng Anh”</b> để luyện phát âm.</li>
+          </ul>
+        </div>
+
+        <!-- ========= KHU VỰC TRẮC NGHIỆM ========= -->
+        <div class="quiz">
+          <div class="quiz-title">
+            🧠 Trắc nghiệm
+          </div>
+
+          <div class="quiz-controls-top">
+            <div class="quiz-mode">
+              <label>Chế độ:</label>
+              <label>
+                <input type="radio" name="quizMode" value="en" checked>
+                EN → Vị trí
+              </label>
+              <label>
+                <input type="radio" name="quizMode" value="vn">
+                VI → Vị trí
+              </label>
+            </div>
+            <div class="quiz-total">
+              <label for="quizTotal">Số câu / lượt:</label>
+              <select id="quizTotal">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="15">15</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="quiz-question" id="quizQuestion">
+            Chọn chế độ, số câu rồi bấm <b>“Bắt đầu lượt mới”</b> để luyện tập.
+          </div>
+
+          <div class="quiz-status-row">
+            <div class="quiz-count">
+              Câu: <span id="quizCount">0 / 0</span>
+            </div>
+            <div class="quiz-score">
+              Đúng: <span id="quizScore">0</span> | Lượt trả lời: <span id="quizAttempts">0</span>
+            </div>
+          </div>
+
+          <div class="quiz-status-row">
+            <div class="quiz-feedback" id="quizFeedback"></div>
+          </div>
+
+          <div class="quiz-buttons">
+            <button class="btn" id="startQuizBtn">🔁 Bắt đầu lượt mới</button>
+            <button class="btn btn-ghost" id="stopQuizBtn">⏹ Dừng trắc nghiệm</button>
+          </div>
+
+          <p class="note">
+            EN → Vị trí: hiển thị <b>tiếng Anh</b>, bạn bấm đúng cấu trúc trên hình.<br>
+            VI → Vị trí: hiển thị <b>tiếng Việt</b>, bạn bấm đúng cấu trúc tương ứng.
+          </p>
+        </div>
+        <!-- ========= HẾT TRẮC NGHIỆM ========= -->
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== PHẦN HỌC TỪ & GIẢI PHẪU ======
+    const synth = window.speechSynthesis || null;
+    const warningEl = document.getElementById('warning');
+    const currentWordEl = document.getElementById('currentWord');
+    const currentWordVnEl = document.getElementById('currentWordVn');
+    const currentDescEl = document.getElementById('currentDesc');
+    const replayBtn = document.getElementById('replayBtn');
+
+    if (!synth) {
+      warningEl.style.display = 'block';
+    }
+
+    let lastWord = null; // lưu tiếng Anh để phát âm lại
+
+    function speakWord(word) {
+      if (!synth) return;
+      synth.cancel();
+      const utter = new SpeechSynthesisUtterance(word);
+      utter.lang = 'en-US';
+      utter.rate = 1;
+      utter.pitch = 1;
+      synth.speak(utter);
+    }
+
+    const hotspots = Array.from(document.querySelectorAll('.hotspot'));
+
+    // ====== PHẦN TRẮC NGHIỆM ======
+    const quizQuestionEl = document.getElementById('quizQuestion');
+    const quizScoreEl = document.getElementById('quizScore');
+    const quizAttemptsEl = document.getElementById('quizAttempts');
+    const quizFeedbackEl = document.getElementById('quizFeedback');
+    const startQuizBtn = document.getElementById('startQuizBtn');
+    const stopQuizBtn = document.getElementById('stopQuizBtn');
+    const quizCountEl = document.getElementById('quizCount');
+    const quizTotalSelect = document.getElementById('quizTotal');
+
+    let quizMode = 'en'; // 'en' hoặc 'vn'
+    document.querySelectorAll('input[name="quizMode"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        quizMode = document.querySelector('input[name="quizMode"]:checked').value;
+      });
+    });
+
+    let quizRunning = false;
+    let currentQuestionHotspot = null;
+    let quizScore = 0;
+    let quizAttempts = 0;
+    let totalQuestions = 0;
+    let questionsAsked = 0;
+    let quizOrder = [];
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function updateQuizScoreUI() {
+      quizScoreEl.textContent = quizScore;
+      quizAttemptsEl.textContent = quizAttempts;
+    }
+
+    function updateQuestionCountUI() {
+      if (totalQuestions === 0) {
+        quizCountEl.textContent = '0 / 0';
+      } else {
+        const currentIndex = Math.min(questionsAsked + 1, totalQuestions);
+        quizCountEl.textContent = currentIndex + ' / ' + totalQuestions;
+      }
+    }
+
+    function startQuizSession() {
+      if (hotspots.length === 0) return;
+
+      quizRunning = true;
+      quizScore = 0;
+      quizAttempts = 0;
+      questionsAsked = 0;
+      totalQuestions = parseInt(quizTotalSelect.value, 10) || 5;
+      if (totalQuestions > hotspots.length) {
+        totalQuestions = hotspots.length;
+      }
+
+      quizOrder = shuffleArray([...hotspots]).slice(0, totalQuestions);
+
+      quizFeedbackEl.textContent = '';
+      quizFeedbackEl.className = 'quiz-feedback';
+
+      updateQuizScoreUI();
+      updateQuestionCountUI();
+
+      startNewQuestion();
+    }
+
+    function startNewQuestion() {
+      if (!quizRunning) return;
+
+      if (questionsAsked >= totalQuestions) {
+        endQuizSession();
+        return;
+      }
+
+      currentQuestionHotspot = quizOrder[questionsAsked];
+      const en = currentQuestionHotspot.getAttribute('data-word');
+      const vn = currentQuestionHotspot.getAttribute('data-vn') || '';
+
+      if (quizMode === 'en') {
+        quizQuestionEl.innerHTML =
+          'Hãy bấm vào: <b>' + en + '</b> (<i>' + vn + '</i>) trên hình.';
+      } else {
+        quizQuestionEl.innerHTML =
+          'Hãy bấm vào cấu trúc có nghĩa là: <b>' + vn + '</b> (<i>' + en + '</i>).';
+      }
+
+      updateQuestionCountUI();
+    }
+
+    function endQuizSession() {
+      quizRunning = false;
+      currentQuestionHotspot = null;
+      quizQuestionEl.innerHTML =
+        'Hoàn thành! Bạn đúng <b>' + quizScore + '</b> / <b>' + totalQuestions +
+        '</b> câu. Bấm <b>“Bắt đầu lượt mới”</b> để làm lại.';
+    }
+
+    startQuizBtn.addEventListener('click', () => {
+      startQuizSession();
+    });
+
+    stopQuizBtn.addEventListener('click', () => {
+      quizRunning = false;
+      currentQuestionHotspot = null;
+      quizQuestionEl.innerHTML =
+        'Đã dừng trắc nghiệm. Bấm <b>“Bắt đầu lượt mới”</b> để luyện lại.';
+      quizFeedbackEl.textContent = '';
+      quizFeedbackEl.className = 'quiz-feedback';
+      updateQuestionCountUI();
+    });
+
+    // ====== GÁN SỰ KIỆN CLICK CHO HOTSPOT (HỌC & TRẮC NGHIỆM) ======
+    hotspots.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const wordEn = btn.getAttribute('data-word');
+        const wordVn = btn.getAttribute('data-vn') || '';
+        const desc   = btn.getAttribute('data-desc') || '';
+
+        // Cập nhật panel học
+        lastWord = wordEn;
+        currentWordEl.textContent = wordEn;
+        currentWordVnEl.textContent = wordVn;
+        currentDescEl.textContent = desc;
+        replayBtn.disabled = false;
+
+        speakWord(wordEn);
+
+        // Xử lý trắc nghiệm
+        if (quizRunning && currentQuestionHotspot) {
+          quizAttempts++;
+          if (btn === currentQuestionHotspot) {
+            quizScore++;
+            quizFeedbackEl.textContent = 'Đúng rồi! Câu tiếp theo nhé.';
+            quizFeedbackEl.className = 'quiz-feedback correct';
+            updateQuizScoreUI();
+            questionsAsked++;
+            setTimeout(startNewQuestion, 600);
+          } else {
+            quizFeedbackEl.textContent = 'Chưa đúng, thử lại nhé.';
+            quizFeedbackEl.className = 'quiz-feedback wrong';
+            updateQuizScoreUI();
+          }
+        }
+      });
+    });
+
+    // Nút "Nghe lại"
+    replayBtn.addEventListener('click', () => {
+      if (lastWord) {
+        speakWord(lastWord);
+      }
+    });
+  </script>
+</body>
+</html>
